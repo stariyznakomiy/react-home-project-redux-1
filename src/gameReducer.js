@@ -12,7 +12,7 @@ export const gameReducer = (state = initialState, action) => {
 
     switch (type) {
         case ACTION_TYPES.MOVE: {
-            const { cellIndex } = payload;
+            const cellIndex = payload;
             const { status, field, currentPlayer } = state;
 
             if (

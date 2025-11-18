@@ -1,6 +1,5 @@
-import { ACTION_TYPES } from '../constants';
-import { store } from '../store';
+import { RESTART } from '../actions';
 
-export const handleRestart = () => {
-    store.dispatch({ type: ACTION_TYPES.RESTART });
+export const handleRestart = (dispatch) => {
+    dispatch(RESTART);
 };

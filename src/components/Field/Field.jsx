@@ -1,8 +1,15 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { selectField } from '../../selectors';
+import { handleCellClick } from '../../handlers';
 import { FieldLayout } from './FieldLayout';
-import { store } from '../../store';
 
 export const Field = () => {
-    const { field } = store.getState();
+    const field = useSelector(selectField);
+    const dispatch = useDispatch();
 
-    return <FieldLayout field={field} />;
+    const onCellClick = (index) => {
+        handleCellClick(index, dispatch);
+    };
+
+    return <FieldLayout field={field} onCellClick={onCellClick} />;
 };

@@ -1,15 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { GameLayout } from './GameLayout';
-import { store } from './store';
+import { handleRestart } from './handlers';
 
 export const Game = () => {
-    const [, updateState] = useState();
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            updateState({});
-        });
-        return unsubscribe;
-    }, []);
+    const dispatch = useDispatch();
 
-    return <GameLayout />;
+    const onRestartClick = () => {
+        handleRestart(dispatch);
+    };
+
+    return <GameLayout onRestartClick={onRestartClick} />;
 };

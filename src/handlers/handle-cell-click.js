@@ -1,9 +1,5 @@
-import { ACTION_TYPES } from '../constants';
-import { store } from '../store';
+import { moveAction } from '../actions';
 
-export const handleCellClick = (cellIndex) => {
-    store.dispatch({
-        type: ACTION_TYPES.MOVE,
-        payload: { cellIndex },
-    });
+export const handleCellClick = (cellIndex, dispatch) => {
+    dispatch(moveAction(cellIndex));
 };
